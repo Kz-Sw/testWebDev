@@ -1,0 +1,18 @@
+%% title:
+%% number:
+%% pubDate:
+%% author:
+%% enAuthor:
+%% heroTitle:
+%% enTitle:
+%% description:
+%% category:
+%% tags:
+%% heroMedia.url:
+%% heroMedia.alt:
+%% audio.src:
+%% draft: true
+
+{*第一章*}
+
+本文をここに書く。
