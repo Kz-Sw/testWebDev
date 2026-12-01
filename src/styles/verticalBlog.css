@@ -232,17 +232,40 @@ p {
 /* ###################  Half-split layout  ################### */
 .half-split {
   display: grid;
-  grid-template-columns: 65% 1fr;
+  grid-template-columns: 65% 1fr;   /* 縦書きでは列＝上下。:::split の指定で上書き可 */
   column-gap: 1em;
   block-size: 100%;
   margin-block: 2em;
   break-inside: avoid;
+
+  --top-bg: #2a2440;
+  --top-fg: #f4efe6;
+  --top-shadow: rgba(0, 0, 0, 0.45);
 }
 
+/* 外側は配置だけ（色は持たない） */
 .half-split .half-top {
   display: flex;
   align-items: start;
   overflow: hidden;
+}
+
+/* 内側の箱: サイズを埋める */
+.half-split .half-top > .half-inner,
+.half-split .half-bottom > .half-inner {
+  block-size: 100%;
+  inline-size: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+/* 上半分: 色・余白・内側の影は内側の箱に */
+.half-split > .half-top > .half-inner {
+  padding: 1em 1.2em;
+  background-color: var(--top-bg);
+  color: var(--top-fg);
+  box-shadow: inset 0 0 1.2em 0.2em var(--top-shadow);
+  overflow: hidden;   /* はみ出す場合は auto にするとスクロール可 */
 }
 
 .half-split .half-top img {
@@ -274,8 +297,7 @@ p {
 .half-split .half-top figcaption {
   position: absolute;
   inset-block-end: 1em;
-  inset-inline-start: center;
-  inset-inline-end: 0;
+  inset-inline: 0;                  /* 左右いっぱい → text-align: center で中央寄せ */
   writing-mode: horizontal-tb !important;
   font-size: 0.85em;
   color: #999;
@@ -284,7 +306,27 @@ p {
   /* background: rgba(0, 0, 0, 0.7); */
 }
 
+/* ###################  Horizontal text (English)  ################### */
+.horizontal {
+  writing-mode: horizontal-tb;
+  direction: ltr;
+  text-orientation: mixed;
+  text-align: left;
+  text-indent: 0;
+  letter-spacing: normal;
+}
 
+.horizontal p {
+  text-indent: 0;
+}
+
+.half-split .horizontal,
+.half-split .horizontal p {
+  writing-mode: horizontal-tb !important;
+  display: block !important;
+  text-orientation: mixed;
+  direction: ltr;
+}
 /* ##########################  Generic media block ############################# */
 .media-block {
   --media-block-size: 50%;          /* default */
